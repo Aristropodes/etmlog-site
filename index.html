@@ -2219,6 +2219,85 @@ p{margin:0 0 16px;color:var(--text-soft)}
   </div>
 </section>
 
+<!-- ====================== CAMPANHAS DO MÊS (dez/2026) ======================
+     Destaques com data de entrada e saída (horário de Brasília). Fora das datas,
+     a seção não aparece. Dezembro Vermelho: 01 a 31/12 (principal até 10/12).
+     Natal ETMLOG: 11 a 31/12, como primeiro slide. -->
+<section class="campanhas" id="campanhas" aria-label="Campanhas da ETMLOG" hidden>
+  <div class="container">
+    <div class="campanhas__trilho">
+      <div class="campanhas__slide" data-inicio="2026-12-11" data-fim="2026-12-31" data-ordem="1">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/campanhas/2026-12/natal-mobile.jpg" width="1080" height="1080">
+          <img src="assets/campanhas/2026-12/natal-desktop.jpg" width="1920" height="640" decoding="async"
+               alt="Natal ETMLOG — Quem move o Natal? Boas festas de toda a equipe ETMLOG. Obrigado por mover 2026 com a gente.">
+        </picture>
+      </div>
+      <a class="campanhas__slide" href="dezembro-vermelho.html" data-inicio="2026-12-01" data-fim="2026-12-31" data-ordem="2"
+         aria-label="Dezembro Vermelho: informação também é cuidado. Saiba mais.">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/campanhas/2026-12/dezembro-vermelho-mobile.jpg" width="1080" height="1080">
+          <img src="assets/campanhas/2026-12/dezembro-vermelho-desktop.jpg" width="1920" height="640" decoding="async"
+               alt="Dezembro Vermelho — Informação também é cuidado. Prevenção, testagem e tratamento do HIV, da aids e de outras ISTs. Teste rápido, gratuito e sigiloso pelo SUS.">
+        </picture>
+      </a>
+    </div>
+    <div class="campanhas__pontos" role="group" aria-label="Escolher campanha"></div>
+  </div>
+</section>
+<style>
+.campanhas{padding:40px 0 8px;background:#fff}
+.campanhas[hidden]{display:none}
+.campanhas__trilho{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(8,39,68,.08),0 12px 32px rgba(8,39,68,.12);background:#082744}
+.campanhas__slide{display:none;text-decoration:none}
+.campanhas__slide.is-on{display:block;animation:campFade .5s ease}
+.campanhas__slide img{display:block;width:100%;height:auto}
+a.campanhas__slide[href]{cursor:pointer}
+a.campanhas__slide[href]:focus-visible{outline:3px solid #F27507;outline-offset:-3px}
+.campanhas__pontos{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.campanhas__pontos:empty{display:none}
+.campanhas__pontos button{width:44px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.campanhas__pontos button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(8,39,68,.22);transition:background .2s,width .2s}
+.campanhas__pontos button[aria-current="true"]::before{background:#3370DB;width:22px;border-radius:6px}
+@keyframes campFade{from{opacity:.35}to{opacity:1}}
+@media (max-width:720px){.campanhas{padding:24px 0 4px}.campanhas__trilho{border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.campanhas__slide.is-on{animation:none}}
+</style>
+<script>
+(function () {
+  var sec = document.getElementById('campanhas'); if (!sec) return;
+  var hoje;
+  try { hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { var d = new Date(Date.now() - 3 * 3600e3); hoje = d.toISOString().slice(0, 10); }
+  var todos = [].slice.call(sec.querySelectorAll('.campanhas__slide'));
+  var ativos = todos.filter(function (s) { return hoje >= s.getAttribute('data-inicio') && hoje <= s.getAttribute('data-fim'); })
+    .sort(function (a, b) { return a.getAttribute('data-ordem') - b.getAttribute('data-ordem'); });
+  todos.forEach(function (s) { if (ativos.indexOf(s) < 0) s.parentNode.removeChild(s); });
+  if (!ativos.length) return;
+  sec.hidden = false;
+  var i = 0, timer = null, pontos = sec.querySelector('.campanhas__pontos');
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostrar(n) {
+    i = (n + ativos.length) % ativos.length;
+    ativos.forEach(function (s, k) { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); if (s.hasAttribute('href')) s.tabIndex = k === i ? 0 : -1; });
+    [].forEach.call(pontos.children, function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  function girar() { if (timer) clearInterval(timer); if (ativos.length > 1 && !calmo) timer = setInterval(function () { mostrar(i + 1); }, 7000); }
+  if (ativos.length > 1) {
+    ativos.forEach(function (s, k) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Campanha ' + (k + 1) + ' de ' + ativos.length);
+      b.addEventListener('click', function () { mostrar(k); girar(); });
+      pontos.appendChild(b);
+    });
+    var tr = sec.querySelector('.campanhas__trilho');
+    tr.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+    tr.addEventListener('mouseleave', girar);
+  }
+  mostrar(0); girar();
+})();
+</script>
+
 <!-- ====================== STATUS · PADRÃO OPERACIONAL ====================== -->
 <section class="status-strip" aria-label="Padrão operacional ETMLOG">
   <div class="container">
