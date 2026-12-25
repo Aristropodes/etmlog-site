@@ -188,7 +188,7 @@ h1,h2,h3{text-wrap:balance}
 .hero-slider__dot.is-active{background:none;transform:none}
 .hero-slider__dot.is-active::before{width:24px;background:var(--blue-light)}
 
-/* vídeos do topo (abertura e Natal): mesmo tamanho, 1120:480 / 1680:720 */
+/* vídeos do topo (abertura, Natal e Réveillon): mesmo tamanho, 1120:480 / 1680:720 */
 .topo-video{--video-h:clamp(240px,58vh,470px);margin:0 auto;width:min(100%,calc(var(--video-h) * 2.3333));
   display:flex;flex-direction:column;gap:var(--sp-3)}
 .topo-video__tela{position:relative;width:100%;aspect-ratio:7/3;border-radius:var(--r-sheet);overflow:hidden;

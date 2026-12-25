@@ -2,7 +2,7 @@
    ETMLOG · Topo da página inicial (PT e ES) · 11/12/2026
    O topo é uma sequência de vídeos que rolam de lado, um após o outro:
      1. Abertura ETMLOG (Brasil + Uruguai + Argentina, slogan) ... 16 s
-     2. Vídeo de campanha (Natal, de 11 a 31/12) ................ 30 s
+     2. Vídeo de campanha (Natal 11–25/12; Réveillon 26/12–06/01) .. 30 s
    Cada vídeo toca inteiro; ao terminar, a página desliza para o próximo,
    que começa do início. Assim sucessivamente.
    - slides com data-inicio / data-fim (horário de Brasília) saem sozinhos do ar

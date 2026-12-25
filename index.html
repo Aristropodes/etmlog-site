@@ -2045,7 +2045,7 @@ p{margin:0 0 16px;color:var(--text-soft)}
           </figcaption>
         </figure>
       </div>
-      <div class="hero-slide hero-slide--natal" data-slide="2" data-inicio="2026-12-11" data-fim="2026-12-31" aria-label="Natal ETMLOG">
+      <div class="hero-slide hero-slide--natal" data-slide="2" data-inicio="2026-12-11" data-fim="2026-12-25" aria-label="Natal ETMLOG">
         <figure class="topo-video">
           <div class="topo-video__tela">
             <video muted playsinline preload="none" poster="assets/campanhas/2026-12/natal-video.jpg" aria-label="Vídeo de Natal da ETMLOG" width="1120" height="480">
@@ -2054,6 +2054,20 @@ p{margin:0 0 16px;color:var(--text-soft)}
           </div>
           <figcaption class="topo-video__barra">
             <span class="topo-video__tag">// natal etmlog · boas festas</span>
+            <button class="topo-video__som" type="button" aria-pressed="false" data-ligar="Ativar som" data-desligar="Silenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Ativar som</span></button>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- 25/12/2026 (Charles): Natal sai em 25/12; Réveillon 2027 entra sozinho em 26/12 00:00 e fica até 06/01/2027 -->
+      <div class="hero-slide hero-slide--reveillon" data-slide="2" data-inicio="2026-12-26" data-fim="2027-01-06" aria-label="Réveillon ETMLOG">
+        <figure class="topo-video">
+          <div class="topo-video__tela">
+            <video muted playsinline preload="none" poster="assets/campanhas/2026-12/reveillon-video.jpg" aria-label="Vídeo de Réveillon da ETMLOG: a equipe brinda a chegada de 2027" width="1120" height="480">
+              <source src="assets/campanhas/2026-12/reveillon-video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="topo-video__barra">
+            <span class="topo-video__tag">// réveillon etmlog · feliz 2027</span>
             <button class="topo-video__som" type="button" aria-pressed="false" data-ligar="Ativar som" data-desligar="Silenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Ativar som</span></button>
           </figcaption>
         </figure>
@@ -2121,11 +2135,19 @@ p{margin:0 0 16px;color:var(--text-soft)}
 <!-- ====================== CAMPANHAS DO MÊS (dez/2026) ======================
      Destaques com data de entrada e saída (horário de Brasília). Fora das datas,
      a seção não aparece. Dezembro Vermelho: 01 a 31/12 (principal até 10/12).
-     Natal ETMLOG: 11 a 31/12, como primeiro slide. -->
+     Natal ETMLOG: 11 a 25/12, como primeiro slide.
+     Réveillon ETMLOG: 26/12/2026 a 06/01/2027, como primeiro slide (pedido do Charles, 25/12). -->
 <section class="campanhas" id="campanhas" aria-label="Campanhas da ETMLOG" hidden>
   <div class="container">
     <div class="campanhas__trilho">
-      <div class="campanhas__slide" data-inicio="2026-12-11" data-fim="2026-12-31" data-ordem="1">
+      <div class="campanhas__slide" data-inicio="2026-12-26" data-fim="2027-01-06" data-ordem="1">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/campanhas/2026-12/reveillon-mobile.jpg" width="1080" height="1080">
+          <img src="assets/campanhas/2026-12/reveillon-desktop.jpg" width="1920" height="640" decoding="async"
+               alt="Réveillon ETMLOG — Feliz 2027! Obrigado por mover 2026 com a gente. A logística nos conecta. As pessoas nos unem.">
+        </picture>
+      </div>
+      <div class="campanhas__slide" data-inicio="2026-12-11" data-fim="2026-12-25" data-ordem="1">
         <picture>
           <source media="(max-width: 720px)" srcset="assets/campanhas/2026-12/natal-mobile.jpg" width="1080" height="1080">
           <img src="assets/campanhas/2026-12/natal-desktop.jpg" width="1920" height="640" decoding="async"
